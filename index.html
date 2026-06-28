@@ -1,0 +1,333 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RITES Junior Assistant — Practice Platform</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{--navy:#16234A;--navy2:#22335F;--coral:#FF5A5F;--gold:#FFC93C;--green:#1FA971;--green-bg:#E6F7EF;--red:#E5484D;--red-bg:#FCEBEC;--paper:#F6F8FC;--card:#FFFFFF;--line:#E5E9F2;--ink:#16234A;--muted:#6B7686;--shadow:0 4px 18px rgba(22,35,74,.07);}
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:'Inter',system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.55;}
+  h1,h2,h3,.disp{font-family:'Sora','Inter',sans-serif;}
+  header{position:sticky;top:0;z-index:30;background:var(--navy);color:#fff;box-shadow:0 2px 12px rgba(0,0,0,.18);}
+  .bar{max-width:940px;margin:0 auto;padding:13px 18px;display:flex;align-items:center;gap:14px;flex-wrap:wrap;}
+  .brand{display:flex;flex-direction:column;line-height:1.1;}
+  .brand .k{font-size:11px;letter-spacing:2px;color:var(--gold);font-weight:700;}
+  .brand .t{font-family:'Sora';font-weight:800;font-size:18px;}
+  .prog{margin-left:auto;display:flex;align-items:center;gap:10px;font-size:13px;color:#CAD6F2;}
+  .ring{--p:0;width:38px;height:38px;border-radius:50%;background:conic-gradient(var(--gold) calc(var(--p)*1%),rgba(255,255,255,.18) 0);display:flex;align-items:center;justify-content:center;}
+  .ring i{width:28px;height:28px;border-radius:50%;background:var(--navy);display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;color:#fff;font-style:normal;}
+  .hero{max-width:940px;margin:0 auto;padding:24px 18px 4px;}
+  .hero h1{font-size:25px;margin:0 0 6px;font-weight:800;}
+  .hero p{margin:0;color:var(--muted);max-width:64ch;}
+  .controls{max-width:940px;margin:0 auto;padding:14px 18px 6px;position:sticky;top:60px;z-index:20;}
+  .controls-inner{background:var(--paper);padding-bottom:8px;}
+  .modes{display:inline-flex;background:#E9EDF6;border-radius:30px;padding:4px;margin-bottom:12px;}
+  .mode{border:none;background:transparent;color:var(--navy2);border-radius:24px;padding:8px 20px;font-weight:700;font-size:13px;cursor:pointer;font-family:'Sora';}
+  .mode[aria-pressed="true"]{background:var(--navy);color:#fff;}
+  .chips{display:flex;gap:8px;flex-wrap:wrap;}
+  .chip{border:1.5px solid var(--line);background:#fff;color:var(--ink);border-radius:30px;padding:7px 15px;font-size:13px;font-weight:600;cursor:pointer;font-family:'Inter';}
+  .chip[aria-pressed="true"]{background:var(--navy);color:#fff;border-color:var(--navy);}
+  .search{margin-top:10px;}
+  .search input{width:100%;border:1.5px solid var(--line);border-radius:10px;padding:10px 13px;font-size:14px;font-family:'Inter';background:#fff;color:var(--ink);}
+  .search input:focus{outline:2px solid var(--coral);border-color:transparent;}
+  main{max-width:940px;margin:0 auto;padding:8px 18px 120px;}
+  .count{color:var(--muted);font-size:13px;margin:8px 2px 14px;}
+  .q{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:18px 18px 16px;margin-bottom:16px;}
+  .tags{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px;align-items:center;}
+  .tag{font-size:11px;font-weight:700;letter-spacing:.4px;border-radius:6px;padding:3px 8px;}
+  .tag.sec{background:var(--navy);color:#fff;}
+  .tag.con{background:#EEF1F8;color:var(--navy2);}
+  .tag.no{background:var(--gold);color:var(--navy);}
+  .stem{font-size:15.5px;font-weight:500;margin:0 0 14px;}
+  .stem .passage{display:block;background:#F8FAFE;border-left:3px solid var(--navy2);padding:11px 13px;border-radius:8px;color:#2C3A5E;font-size:14px;font-weight:400;margin-bottom:12px;}
+  .opts{display:flex;flex-direction:column;gap:8px;}
+  .opt{display:flex;align-items:flex-start;gap:11px;border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;cursor:pointer;background:#fff;transition:.12s;font-size:14.5px;text-align:left;width:100%;font-family:'Inter';color:var(--ink);}
+  .opt:hover{border-color:var(--navy2);}
+  .bub{flex:none;width:26px;height:26px;border-radius:50%;border:2px solid #C3CBDC;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:12px;color:var(--muted);transition:.12s;}
+  .opt.sel .bub{background:var(--navy);border-color:var(--navy);color:#fff;}
+  .opt.correct{background:var(--green-bg);border-color:var(--green);}
+  .opt.correct .bub{background:var(--green);border-color:var(--green);color:#fff;}
+  .opt.wrong{background:var(--red-bg);border-color:var(--red);}
+  .opt.wrong .bub{background:var(--red);border-color:var(--red);color:#fff;}
+  .opt .otext{padding-top:2px;}
+  .reveal-btn{margin-top:14px;background:var(--coral);color:#fff;border:none;border-radius:10px;padding:11px 18px;font-weight:700;font-size:14px;cursor:pointer;font-family:'Sora';}
+  .reveal-btn:hover{filter:brightness(.96);}
+  .sol{margin-top:14px;border-top:1px dashed var(--line);padding-top:14px;display:none;}
+  .sol.open{display:block;}
+  .ans{font-weight:700;color:var(--green);font-size:14.5px;margin-bottom:8px;}
+  .ans.miss{color:var(--red);}
+  .lbl{font-family:'Sora';font-weight:700;font-size:12px;letter-spacing:.6px;text-transform:uppercase;color:var(--muted);margin:12px 0 4px;}
+  .exp{font-size:14px;color:#33415C;}
+  .trick{background:linear-gradient(0deg,#FFF7DE,#FFFBEE);border:1px solid #F4DE9A;border-radius:10px;padding:11px 13px;margin-top:12px;font-size:14px;}
+  .trick b{color:#9A7A12;}
+  .testbar{position:fixed;left:0;right:0;bottom:0;z-index:40;background:var(--navy);color:#fff;display:none;}
+  .testbar.show{display:block;}
+  .tb-inner{max-width:940px;margin:0 auto;padding:12px 18px;display:flex;align-items:center;gap:14px;}
+  .tb-inner .t{font-weight:700;font-family:'Sora';}
+  .timer{font-variant-numeric:tabular-nums;color:var(--gold);font-weight:700;}
+  .submit{margin-left:auto;background:var(--coral);color:#fff;border:none;border-radius:10px;padding:11px 22px;font-weight:700;font-family:'Sora';cursor:pointer;}
+  .result{background:linear-gradient(135deg,#16234A,#22335F);color:#fff;border-radius:16px;padding:22px;margin-bottom:18px;display:none;}
+  .result.show{display:block;}
+  .result .big{font-size:40px;font-weight:800;font-family:'Sora';}
+  .result .sub{color:#CAD6F2;}
+  .result .pills{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px;}
+  .pill{background:rgba(255,255,255,.1);border-radius:30px;padding:6px 14px;font-size:13px;font-weight:600;}
+  .retake{margin-top:14px;background:var(--gold);color:var(--navy);border:none;border-radius:10px;padding:10px 20px;font-weight:700;font-family:'Sora';cursor:pointer;}
+  .empty{text-align:center;color:var(--muted);padding:40px 0;}
+  footer{max-width:940px;margin:0 auto;padding:18px 18px 40px;color:var(--muted);font-size:13px;text-align:center;}
+  @media (max-width:560px){.hero h1{font-size:21px;}.controls{top:58px;}}
+  @media (prefers-reduced-motion:reduce){*{transition:none!important;}}
+</style>
+</head>
+<body>
+<header><div class="bar">
+  <div class="brand"><span class="k">RITES JUNIOR ASSISTANT · PRACTICE</span><span class="t">Original Question Bank</span></div>
+  <div class="prog"><span id="progtext">0 reviewed</span><div class="ring" id="ring"><i id="ringnum">0</i></div></div>
+</div></header>
+
+<section class="hero">
+  <h1>Original practice questions — every concept, with the trick that cracks it</h1>
+  <p>All questions here are original, modelled on the RITES exam's concepts and patterns. Study mode shows the solution and trick; Test mode gives a timed score.</p>
+</section>
+
+<section class="controls"><div class="controls-inner">
+  <div class="modes" role="group" aria-label="Mode">
+    <button class="mode" data-mode="study" aria-pressed="true">Study mode</button>
+    <button class="mode" data-mode="test" aria-pressed="false">Test mode</button>
+  </div>
+  <div class="chips" id="chips" role="group" aria-label="Filter by section"></div>
+  <div class="search"><input id="search" type="search" placeholder="Search a concept (e.g. synonym, pie, ages, seating, coding)…" aria-label="Search"></div>
+</div></section>
+
+<main>
+  <div class="result" id="result"></div>
+  <div class="count" id="count"></div>
+  <div id="list"></div>
+</main>
+
+<div class="testbar" id="testbar"><div class="tb-inner">
+  <span class="t">Test mode</span><span id="answered">0 answered</span><span class="timer" id="timer">00:00</span>
+  <button class="submit" id="submitBtn">Submit test</button>
+</div></div>
+
+<footer>Original practice bank inspired by the RITES Junior Assistant (HR) exam pattern. All questions written from scratch — free to use and publish.</footer>
+
+<script>
+const SECTIONS=["All","English","DI & Quant","Reasoning"];
+const mk=(sec,con,stem,opts,ans,exp,trick)=>({sec,con,no:"Practice",stem,opts,ans,exp,trick});
+const Q=[
+/* ===== ENGLISH ===== */
+mk("English","RC · Main idea",`<span class="passage">Cities keep widening roads to fight jams, yet within months the new lanes fill up and the jams return. The very space meant to relieve congestion seems to invite more cars.</span>The main idea is —`,[["A","Wider roads permanently end traffic."],["B","Adding road space tends to attract more cars, undoing the relief."],["C","Cities should ban all cars."],["D","Traffic depends only on population."]],"B","New capacity induces more driving, so jams return — that cause→effect is the central point.","Main idea = the cause→effect the passage centres on; reject extremes like 'ban all' or 'only'."),
+mk("English","RC · Main idea",`<span class="passage">Remote work freed employees from commutes, but many report that work now follows them home, with no clear line between office hours and rest.</span>The main idea is —`,[["A","Remote work removed all stress."],["B","Remote work swapped the commute for a loss of work–rest boundaries."],["C","Offices are always better."],["D","Employees dislike flexibility."]],"B","The trade-off (gain: no commute; cost: lost boundaries) is the thesis.","Look for the trade-off the passage builds; the 'all/always' options are usually traps."),
+mk("English","RC · Main idea",`<span class="passage">Streaming gave listeners every song ever made, yet some argue the endless choice makes it harder, not easier, to truly love any one album.</span>The main idea is —`,[["A","Choice can weaken attachment even as access grows."],["B","Streaming destroyed music."],["C","Albums no longer exist."],["D","Listeners hate variety."]],"A","The paradox — more access, less attachment — is the point.","Pick the nuanced thesis over the dramatic 'destroyed/no longer exist' options."),
+
+mk("English","RC · NOT/Except",`A passage lists why start-ups fail: running out of cash, no real market need, and a weak team. Which is <b>NOT</b> a reason given?`,[["A","Running out of cash"],["B","No real market need"],["C","A weak team"],["D","A poor office location"]],"D","Cash, market need and team are stated; office location is not.","Tick the three you can find; the leftover wins. Real-world plausibility doesn't count."),
+mk("English","RC · NOT/Except",`A passage gives benefits of urban trees: shade, cleaner air, and lower street temperature. Which is <b>NOT</b> mentioned?`,[["A","Shade"],["B","Cleaner air"],["C","Lower temperature"],["D","Higher property tax"]],"D","Only shade, air and temperature are listed.","NOT questions test what's on the page, not what sounds true."),
+mk("English","RC · NOT/Except",`Reasons people skip breakfast in a passage: lack of time, not feeling hungry, and dieting. Which is <b>NOT</b> given?`,[["A","Lack of time"],["B","Not feeling hungry"],["C","Dieting"],["D","Food being too costly"]],"D","Cost is never mentioned; the other three are.","Three are in the text; the odd one out is the answer."),
+
+mk("English","RC · True/Incorrect",`Passage: 'Sales doubled during winter.' Which statement is <b>incorrect</b>?`,[["A","Sales rose."],["B","Sales doubled."],["C","Sales halved in winter."],["D","The rise happened in winter."]],"C","'Doubled' was swapped to 'halved' — a reversal.","One-word swap: check the quality-word. 'Doubled' vs 'halved' flips it."),
+mk("English","RC · True/Incorrect",`Passage: 'The bridge was completed ahead of schedule.' Which is <b>incorrect</b>?`,[["A","The bridge was completed."],["B","It finished ahead of schedule."],["C","It finished behind schedule."],["D","A bridge was built."]],"C","'Ahead' swapped to 'behind' — false.","Time/position words are where the swap hides."),
+mk("English","RC · True/Incorrect",`Passage: 'Most students preferred online classes.' Which is <b>incorrect</b>?`,[["A","Students had a preference."],["B","Most preferred online."],["C","Most preferred offline."],["D","Online was preferred."]],"C","'Online' swapped to 'offline' — false.","Verify each statement word-for-word against the text."),
+
+mk("English","RC · Tone",`A scientist calmly lays out the evidence for and against a theory without favouring either side. The tone is —`,[["A","Biased"],["B","Objective"],["C","Mocking"],["D","Angry"]],"B","Balanced, fact-first, no side taken = objective.","Match the tone word to the author's attitude. No emotion + balance = objective."),
+mk("English","RC · Tone",`A columnist ridicules politicians' empty promises with sharp irony. The tone is —`,[["A","Nostalgic"],["B","Satirical"],["C","Reverent"],["D","Neutral"]],"B","Mockery through irony = satirical.","Irony aimed at exposing folly = satirical."),
+mk("English","RC · Tone",`An essay fondly recalls childhood summers at a grandmother's house. The tone is —`,[["A","Hostile"],["B","Nostalgic"],["C","Cynical"],["D","Frantic"]],"B","Fond looking-back = nostalgic.","Warm memory of the past = nostalgic."),
+
+mk("English","RC · Best title",`A passage explains how sleep, diet and exercise together build immunity. Best <b>title</b>?`,[["A","Why sleep matters"],["B","Three habits that build immunity"],["C","Avoid junk food"],["D","Exercise is enough"]],"B","Only B covers all three; the others are single details.","A title must cover the WHOLE passage, not one detail."),
+mk("English","RC · Best title",`A passage covers the causes, effects and fixes for urban flooding. Best <b>title</b>?`,[["A","Blocked drains"],["B","Urban flooding: causes and cures"],["C","Rain in cities"],["D","Why basements flood"]],"B","B spans causes→cures; the rest are fragments.","Pick the umbrella that holds the whole passage."),
+mk("English","RC · Best title",`A passage shows how reading builds vocabulary, empathy and focus. Best <b>title</b>?`,[["A","Reading builds vocabulary"],["B","How reading shapes the mind"],["C","Books vs screens"],["D","Why focus matters"]],"B","B covers all three gains; A is just one.","Narrow = trap; the broad-but-accurate option wins."),
+
+mk("English","Vocabulary · Synonym",`Synonym of <b>'lucid'</b>?`,[["A","Clear"],["B","Murky"],["C","Vague"],["D","Obscure"]],"A","Lucid = clear. The other three cluster as 'unclear'.","Cluster trick: three mean the same; the odd one out wins."),
+mk("English","Vocabulary · Synonym",`Synonym of <b>'ample'</b>?`,[["A","Scarce"],["B","Plentiful"],["C","Meagre"],["D","Scant"]],"B","Ample = plentiful; the rest mean 'too little'.","Spot the loner: three say 'little', one says 'plenty'."),
+mk("English","Vocabulary · Synonym",`Synonym of <b>'candid'</b>?`,[["A","Frank"],["B","Secretive"],["C","Evasive"],["D","Guarded"]],"A","Candid = frank/open; the others mean 'hiding'.","Three cluster as 'closed'; the open one is the answer."),
+
+mk("English","Vocabulary · Antonym",`Antonym of <b>'transparent'</b>?`,[["A","Clear"],["B","Obvious"],["C","Opaque"],["D","Evident"]],"C","Transparent = see-through; opposite is opaque.","Three are 'clear' synonyms; the loner (opaque) is the antonym."),
+mk("English","Vocabulary · Antonym",`Antonym of <b>'frugal'</b>?`,[["A","Thrifty"],["B","Economical"],["C","Lavish"],["D","Sparing"]],"C","Frugal = careful with money; opposite is lavish.","Three mean 'careful with money'; lavish breaks the cluster."),
+mk("English","Vocabulary · Antonym",`Antonym of <b>'benevolent'</b>?`,[["A","Kind"],["B","Generous"],["C","Malicious"],["D","Caring"]],"C","Benevolent = kind; opposite is malicious.","Kind/generous/caring cluster; malicious is the odd one out."),
+
+mk("English","Synonym–Antonym pair",`Pick the <b>synonym : antonym</b> of <b>'expand'</b>.`,[["A","Shrink : Grow"],["B","Enlarge : Contract"],["C","Widen : Broaden"],["D","Stretch : Extend"]],"B","Expand = enlarge (synonym); opposite = contract.","First word = synonym, second = antonym. A is reversed; C and D give two synonyms."),
+mk("English","Synonym–Antonym pair",`Pick the <b>synonym : antonym</b> of <b>'conceal'</b>.`,[["A","Reveal : Show"],["B","Hide : Expose"],["C","Cover : Mask"],["D","Bury : Hide"]],"B","Conceal = hide (synonym); opposite = expose.","Reject pairs that are two synonyms (C, D) or reversed (A)."),
+mk("English","Synonym–Antonym pair",`Pick the <b>synonym : antonym</b> of <b>'praise'</b>.`,[["A","Criticise : Applaud"],["B","Commend : Condemn"],["C","Laud : Extol"],["D","Cheer : Clap"]],"B","Praise = commend (synonym); opposite = condemn.","C and D are two synonyms; A is reversed; B fits the pattern."),
+
+mk("English","Sentence connector",`Join keeping the meaning: <i>S1: We must save water now. S2: Future generations will face shortages otherwise.</i>`,[["A","Although we save water…"],["B","Unless we save water…"],["C","Because we save water…"],["D","After we save water…"]],"B","'Otherwise → shortages' is a condition; 'unless' = 'if not'.","Name the relationship first. 'Otherwise' signals a condition → unless."),
+mk("English","Sentence connector",`Join: <i>S1: He studied hard. S2: He still failed the test.</i>`,[["A","Because he studied hard…"],["B","Although he studied hard…"],["C","Unless he studied hard…"],["D","So he studied hard…"]],"B","Effort but failure = contrast → 'although'.","Surprise/contrast between the two clauses → 'although'."),
+mk("English","Sentence connector",`Join: <i>S1: It rained heavily. S2: The match was cancelled.</i>`,[["A","Although it rained…"],["B","Unless it rained…"],["C","Because it rained heavily…"],["D","While it rained…"]],"C","Rain caused the cancellation → 'because'.","Cause→effect link → 'because'/'so'."),
+
+mk("English","Para-jumble",`Find the opening sentence. P: This has alarmed health officials. Q: A new flu strain appeared in the city. R: It spread to three districts within a week.`,[["A","P first"],["B","Q first"],["C","R first"],["D","Either P or R"]],"B","Q introduces the topic with no back-reference; P/R refer back ('this', 'it').","The opener has no pronoun pointing backward."),
+mk("English","Para-jumble",`Find the opener. P: As a result, the lake is clean again. Q: Volunteers began clearing the waste. R: The lake was once choked with plastic.`,[["A","P first"],["B","Q first"],["C","R first"],["D","Either Q or R"]],"C","R sets the situation; Q is the action; P is the result.","Problem → action → result. The problem statement opens."),
+mk("English","Para-jumble",`Find the opener. P: Eventually she won the national title. Q: Maria took up chess at the age of six. R: She practised for hours every single day.`,[["A","P first"],["B","Q first"],["C","R first"],["D","Either P or Q"]],"B","Q introduces Maria; R is the effort; P is the outcome.","Introduce the subject first; conclusions ('eventually') come last."),
+
+mk("English","Fill in the blank",`'A good leader does not ____ from hard decisions; she faces them head-on.' Best fit:`,[["A","shy away"],["B","benefit"],["C","learn"],["D","grow"]],"A","'Does not ___ from … faces them' needs a word meaning 'avoid' → shy away.","Read the contrast clue ('faces them') — the blank is the opposite action."),
+mk("English","Fill in the blank",`'We should never treat honest criticism ____.' Best fit:`,[["A","as a gift"],["B","as an attack"],["C","as feedback"],["D","as a lesson"]],"B","'Never treat … as ___' needs the negative reading we should reject → an attack.","With 'never', the blank takes the negative word the writer warns against."),
+mk("English","Fill in the blank",`'The instructions were so ____ that nobody misunderstood them.' Best fit:`,[["A","confusing"],["B","clear"],["C","vague"],["D","muddled"]],"B","'Nobody misunderstood' → the instructions were clear.","Use the result clause to fix the blank's polarity."),
+
+mk("English","Error spotting",`Find the error: <i>The manager have approved (A) / the budget (B) / for next year (C) / without any delay (D).</i>`,[["A","Part A"],["B","Part B"],["C","Part C"],["D","No error"]],"A","Singular subject 'manager' needs 'has approved', not 'have'.","Match the verb to the real subject's number."),
+mk("English","Error spotting",`Find the error: <i>Each of the students (A) / are required (B) / to submit (C) / the form today (D).</i>`,[["A","Part A"],["B","Part B"],["C","Part C"],["D","No error"]],"B","'Each' is singular → 'is required', not 'are'.","'Each/every/one of' takes a singular verb."),
+mk("English","Error spotting",`Find the error: <i>She is went (A) / to the office (B) / every morning (C) / before nine (D).</i>`,[["A","Part A"],["B","Part B"],["C","Part C"],["D","No error"]],"A","'is went' is wrong → 'goes' (habitual present).","Two verbs jammed together ('is went') is a tense error."),
+
+/* ===== DI & QUANT ===== */
+mk("DI & Quant","Either/Or (absolute difference)",`Items A and B differ by 4 and total 16. The possible values of A are —`,[["A","6 only"],["B","10 only"],["C","6 or 10"],["D","8"]],"C","Sum 16, |diff| 4 → the pair is (6,10). A can be either.","'Differ by' is absolute → two cases. Don't stop at one."),
+mk("DI & Quant","Either/Or (absolute difference)",`If x − y = ±3 and x + y = 11, find x.`,[["A","7 only"],["B","4 only"],["C","7 or 4"],["D","11"]],"C","(x,y) = (7,4) or (4,7) → x is 7 or 4.","± means test both directions before answering."),
+mk("DI & Quant","Either/Or (absolute difference)",`Two ages differ by 5 and sum to 35. The elder's age could be —`,[["A","20"],["B","15"],["C","20 or 15"],["D","25"]],"C","Pair is (20,15); without 'elder' fixed by another clue, both orders are allowed.","Absolute difference always opens two possibilities."),
+
+mk("DI & Quant","Bar graph (% of total)",`Total students = 2000. School P = 25%, School Q = 35%. How many more students in Q than P?`,[["A","200"],["B","100"],["C","250"],["D","20"]],"A","(35−25)% of 2000 = 10% = 200.","Convert % to real numbers using the total, then subtract."),
+mk("DI & Quant","Bar graph (% of total)",`Total sales = ₹8000. Product X = 15%, Product Y = 40%. Difference in rupees?`,[["A","₹2500"],["B","₹2000"],["C","₹1500"],["D","₹3200"]],"B","(40−15)% of 8000 = 25% = ₹2000.","Take the percentage gap × the total."),
+mk("DI & Quant","Bar graph (% of total)",`1500 books: fiction 20%, non-fiction 32%. How many more non-fiction?`,[["A","180"],["B","120"],["C","200"],["D","160"]],"A","12% of 1500 = 180.","Gap in % × total = the difference in count."),
+
+mk("DI & Quant","Caselet/Table",`A bag has 180 red and 95 blue beads. The difference is —`,[["A","85"],["B","95"],["C","75"],["D","275"]],"A","180 − 95 = 85.","Pull values out, then one subtraction."),
+mk("DI & Quant","Caselet/Table",`A class of 240 has 90 girls. How many boys?`,[["A","150"],["B","160"],["C","140"],["D","130"]],"A","240 − 90 = 150.","Total minus the known part."),
+mk("DI & Quant","Caselet/Table",`Shop A sold 320 units and shop B sold 275. Total sold?`,[["A","595"],["B","585"],["C","605"],["D","545"]],"A","320 + 275 = 595.","Add the listed values directly."),
+
+mk("DI & Quant","Approximation",`Approx '?': <b>(1/4) of 79.8 + 60.1/? ≈ 25% of 120</b>`,[["A","6"],["B","12"],["C","3"],["D","10"]],"A","20 + 60/? ≈ 30 → 60/? ≈ 10 → ? ≈ 6.","Round each term to something clean before solving."),
+mk("DI & Quant","Approximation",`Approx '?': <b>√? + 24.9% of 80 ≈ 30</b>`,[["A","100"],["B","81"],["C","64"],["D","49"]],"A","√? + 20 ≈ 30 → √? ≈ 10 → ? ≈ 100.","Isolate the unknown after rounding the easy term."),
+mk("DI & Quant","Approximation",`Approx '?': <b>20% of 250 + ? ≈ 60</b>`,[["A","10"],["B","20"],["C","5"],["D","15"]],"A","50 + ? ≈ 60 → ? ≈ 10.","Compute the clean part first, then read off the remainder."),
+
+mk("DI & Quant","Percentage",`Class A: 15 of 50 passed. Class B: 25 of 50 passed. Combined pass %?`,[["A","40%"],["B","45%"],["C","35%"],["D","50%"]],"A","(15+25)/(50+50) = 40/100 = 40%.","Combine numerators and denominators, then take % once."),
+mk("DI & Quant","Percentage",`A price of ₹200 rises 20%, then falls 20%. Final price?`,[["A","₹200"],["B","₹192"],["C","₹196"],["D","₹188"]],"B","200×1.2 = 240; 240×0.8 = 192.","Successive % changes don't cancel — apply them one after another."),
+mk("DI & Quant","Percentage",`A scored 45 out of 60. What percentage is that?`,[["A","75%"],["B","70%"],["C","80%"],["D","65%"]],"A","45/60 = 0.75 = 75%.","Part ÷ whole × 100."),
+
+mk("DI & Quant","Ages",`A father is 30 years older than his son. In 5 years he will be three times the son's age. The son's present age is —`,[["A","10"],["B","12"],["C","15"],["D","8"]],"A","S+30+5 = 3(S+5) → 2S = 20 → S = 10.","One variable for the son; write the father in terms of it; form the future equation."),
+mk("DI & Quant","Ages",`The ratio of A's to B's age is 4:5 and they sum to 45. A's age?`,[["A","20"],["B","25"],["C","18"],["D","24"]],"A","9 parts = 45 → 1 part = 5 → A = 20.","Add the ratio parts, divide the total, scale up."),
+mk("DI & Quant","Ages",`A mother is 4 times her daughter's age now; in 10 years she will be twice. The daughter's age is —`,[["A","5"],["B","6"],["C","8"],["D","10"]],"A","4D+10 = 2(D+10) → 2D = 10 → D = 5.","Translate 'now' and 'in 10 years' into two expressions, then equate."),
+
+mk("DI & Quant","Time & Work",`A finishes a job in 10 days, B in 15 days. Working together, how many days?`,[["A","6"],["B","5"],["C","7"],["D","8"]],"A","LCM 30: A=3,B=2 → 5 units/day → 30/5 = 6.","LCM method: total work = LCM of the days, no fractions."),
+mk("DI & Quant","Time & Work",`A does a task in 12 days. He works 3 days, then B finishes the rest in 6 days. B alone would take —`,[["A","8 days"],["B","9 days"],["C","6 days"],["D","12 days"]],"A","A did 3/12 = 1/4; B did 3/4 in 6 days → B's rate = 1/8 → 8 days.","Find work done, then the leftover and the rate that cleared it."),
+mk("DI & Quant","Time & Work",`A and B each finish a job alone in 8 days. Together?`,[["A","4 days"],["B","2 days"],["C","6 days"],["D","16 days"]],"A","Two equal workers → half the time → 4 days.","Equal rates simply halve the time."),
+
+mk("DI & Quant","Ratio",`Divide ₹600 in the ratio 2:3. The larger share is —`,[["A","₹360"],["B","₹240"],["C","₹300"],["D","₹400"]],"A","5 parts = 600 → 1 part = 120 → 3 parts = ₹360.","Sum the parts, find one part, scale to the share asked."),
+mk("DI & Quant","Ratio",`If a:b = 2:3 and b:c = 4:5, then a:c = ?`,[["A","8:15"],["B","2:5"],["C","6:5"],["D","8:5"]],"A","Make b common: a:b:c = 8:12:15 → a:c = 8:15.","To chain ratios, scale so the shared term matches."),
+mk("DI & Quant","Ratio",`Boys:girls = 5:4. If there are 200 boys, how many girls?`,[["A","160"],["B","150"],["C","180"],["D","140"]],"A","5 parts = 200 → 1 part = 40 → girls = 4×40 = 160.","One part = known quantity ÷ its ratio number."),
+
+mk("DI & Quant","Probability",`A fair die is rolled. P(even number)?`,[["A","1/2"],["B","1/3"],["C","2/3"],["D","1/6"]],"A","Evens = {2,4,6} = 3 of 6 = 1/2.","Favourable ÷ total outcomes."),
+mk("DI & Quant","Probability",`A bag has 3 red and 2 blue balls. P(red)?`,[["A","3/5"],["B","2/5"],["C","1/2"],["D","3/2"]],"A","3 red of 5 total = 3/5.","Count the wanted outcomes over all outcomes."),
+mk("DI & Quant","Probability",`Two fair coins are tossed. P(two heads)?`,[["A","1/4"],["B","1/2"],["C","1/3"],["D","3/4"]],"A","HH is 1 of {HH,HT,TH,TT} = 1/4.","List the sample space when it's small."),
+
+mk("DI & Quant","Data sufficiency",`Find x. <b>I:</b> x + 5 = 12. <b>II:</b> 2x = 14.`,[["A","I alone"],["B","II alone"],["C","Either alone"],["D","Both needed"]],"C","I gives x=7; II gives x=7. Each alone is enough.","If each statement independently pins the value, the answer is 'either'."),
+mk("DI & Quant","Data sufficiency",`Cost of one pen? <b>I:</b> 3 pens cost ₹60. <b>II:</b> A pen and a book cost ₹50.`,[["A","I alone"],["B","II alone"],["C","Either"],["D","Both needed"]],"A","I → ₹20 each. II has two unknowns → not enough.","Test each alone; one solvable, one not → that one alone is sufficient."),
+mk("DI & Quant","Data sufficiency",`Find the two numbers. <b>I:</b> Their sum is 10. <b>II:</b> Their difference is 4.`,[["A","I alone"],["B","II alone"],["C","Either"],["D","Both needed"]],"D","Sum alone or difference alone can't fix both; together → 7 and 3.","Two unknowns usually need two independent equations."),
+
+/* ===== REASONING ===== */
+mk("Reasoning","Floor puzzle",`Five floors (1 bottom, 5 top). P is on the top floor, Q is just below P, T is on floor 1. Who lives on floor 4?`,[["A","P"],["B","Q"],["C","T"],["D","Cannot say"]],"B","P=5, so Q (just below) = 4.","Anchor the fixed clue (top/bottom), then place relatives."),
+mk("Reasoning","Floor puzzle",`Six floors. A lives on floor 2. B lives two floors above A. On which floor is B?`,[["A","3"],["B","4"],["C","5"],["D","6"]],"B","2 + 2 = floor 4.","'n floors above' = add n to the known floor."),
+mk("Reasoning","Floor puzzle",`Four floors. W is at the bottom, X at the top, Y just above W. Who is on floor 2?`,[["A","W"],["B","X"],["C","Y"],["D","Z"]],"C","W=1, Y just above = 2.","Place ends first, then the 'just above/below' clue."),
+
+mk("Reasoning","Linear arrangement",`Five people sit in a row. A is at the left end, B at the right end, C is exactly in the middle. C's position from the left is —`,[["A","2nd"],["B","3rd"],["C","4th"],["D","1st"]],"B","Middle of 5 = position 3.","The middle seat of an odd-length row is (n+1)/2."),
+mk("Reasoning","Linear arrangement",`P is 2nd from the left; Q sits immediately to P's right. Q's position from the left is —`,[["A","1st"],["B","3rd"],["C","4th"],["D","2nd"]],"B","Immediately right of 2nd = 3rd.","'Immediately right' adds one to the position."),
+mk("Reasoning","Linear arrangement",`In a row of five, M sits exactly between L and N. If L is 2nd and N is 4th, where is M?`,[["A","1st"],["B","3rd"],["C","5th"],["D","2nd"]],"B","Between 2nd and 4th = 3rd.","'Between' means the midpoint of the two named seats."),
+
+mk("Reasoning","Circular seating",`Four people sit around a circle facing the centre. A is opposite C, B is opposite D. If A faces north, C is to the —`,[["A","north"],["B","south"],["C","east"],["D","west"]],"B","Directly opposite north is south.","Opposite seats face opposite directions."),
+mk("Reasoning","Circular seating",`Six people sit at equal gaps around a circle, numbered 1–6 in order. Who is directly opposite seat 2?`,[["A","Seat 4"],["B","Seat 5"],["C","Seat 6"],["D","Seat 3"]],"B","In a 6-seat circle, opposite = +3 → seat 5.","Opposite seat = current + (n/2)."),
+mk("Reasoning","Circular seating",`Eight people sit in a circle, numbered 1–8 clockwise. Who is 3rd to the right (clockwise) of seat 1?`,[["A","Seat 3"],["B","Seat 4"],["C","Seat 5"],["D","Seat 2"]],"B","1→2→3→4: three steps clockwise = seat 4.","Count steps in the stated direction, one seat at a time."),
+
+mk("Reasoning","Box stacking",`Three boxes are stacked: P on top, Q in the middle, R at the bottom, with heights 20, 30 and 25 cm. Total height?`,[["A","75 cm"],["B","70 cm"],["C","80 cm"],["D","65 cm"]],"A","20 + 30 + 25 = 75.","Total height = sum of all box heights."),
+mk("Reasoning","Box stacking",`In a stack, the box just above M is 40 cm and the box just below M is 35 cm. Combined height of those two neighbours?`,[["A","75 cm"],["B","70 cm"],["C","80 cm"],["D","65 cm"]],"A","40 + 35 = 75.","Read the two named neighbours and add."),
+mk("Reasoning","Box stacking",`Four boxes of heights 10, 20, 30 and 40 cm are stacked. The total height is —`,[["A","100 cm"],["B","90 cm"],["C","110 cm"],["D","80 cm"]],"A","10+20+30+40 = 100.","Add every height in the stack."),
+
+mk("Reasoning","Odd one out",`Find the odd one: Rose, Lily, Tulip, Oak.`,[["A","Rose"],["B","Lily"],["C","Tulip"],["D","Oak"]],"D","Three are flowers; oak is a tree.","Find the shared property of three; the breaker is the answer."),
+mk("Reasoning","Odd one out",`Find the odd one: 2, 3, 5, 9.`,[["A","2"],["B","3"],["C","5"],["D","9"]],"D","2, 3, 5 are prime; 9 is not.","Test a single property (here: prime) across all four."),
+mk("Reasoning","Odd one out",`Find the odd one: Square, Circle, Triangle, Cube.`,[["A","Square"],["B","Circle"],["C","Triangle"],["D","Cube"]],"D","Three are 2-D shapes; a cube is 3-D.","Group by dimension/category; the outlier wins."),
+
+mk("Reasoning","Blood relations",`Pointing to a boy, Raj says, 'He is the son of my mother's only son.' The boy is Raj's —`,[["A","Brother"],["B","Son"],["C","Nephew"],["D","Cousin"]],"B","Raj's mother's only son = Raj himself → the boy is Raj's son.","Resolve the innermost phrase first; 'mother's only son' is often the speaker."),
+mk("Reasoning","Blood relations",`A is B's father and B is C's sister. How is A related to C?`,[["A","Father"],["B","Brother"],["C","Uncle"],["D","Grandfather"]],"A","B and C are siblings; their father A is C's father too.","Siblings share parents — push the relation down the tree."),
+mk("Reasoning","Blood relations",`P is Q's wife and R is P's son. How is R related to Q?`,[["A","Son"],["B","Brother"],["C","Father"],["D","Nephew"]],"A","P is Q's wife; her son R is also Q's son.","A married couple's child is the child of both."),
+
+mk("Reasoning","Direction sense",`You walk 3 km north, then turn right and walk 4 km. Your final position is in which direction from the start?`,[["A","North-west"],["B","North-east"],["C","South-east"],["D","South-west"]],"B","North then east (right) lands you north-east of start.","Sketch the turns on N-E-S-W; the resultant quadrant is the answer."),
+mk("Reasoning","Direction sense",`You face east and turn 90° clockwise. You now face —`,[["A","North"],["B","South"],["C","West"],["D","East"]],"B","East, clockwise 90° → south.","Clockwise from east goes to south."),
+mk("Reasoning","Direction sense",`You walk 5 m south, then 5 m east. You are now to the ____ of your start.`,[["A","South-west"],["B","South-east"],["C","North-east"],["D","North-west"]],"B","South + east → south-east.","Combine the two legs into one diagonal direction."),
+
+mk("Reasoning","Coding–decoding",`If CAT is coded as DBU (each letter +1), then DOG is coded as —`,[["A","EPH"],["B","CPF"],["C","EPG"],["D","DPH"]],"A","D→E, O→P, G→H.","Find the shift from the example, then apply the same shift."),
+mk("Reasoning","Coding–decoding",`If A=1, B=2, … Z=26, the sum of the letters in 'BAD' is —`,[["A","7"],["B","8"],["C","6"],["D","9"]],"A","2 + 1 + 4 = 7.","Convert each letter to its position, then add."),
+mk("Reasoning","Coding–decoding",`If '123' stands for 'ABC', then '312' stands for —`,[["A","CAB"],["B","BCA"],["C","ACB"],["D","CBA"]],"A","3→C, 1→A, 2→B.","Map each digit to its letter, keeping the order."),
+
+mk("Reasoning","Statement & conclusion",`Statement: 'All roses are flowers.' Which conclusion follows? (i) Some flowers are roses. (ii) All flowers are roses.`,[["A","Only (i)"],["B","Only (ii)"],["C","Both"],["D","Neither"]],"A","If all roses are flowers, then some flowers are roses; but not all flowers need be roses.","A conclusion must follow necessarily — reject over-reach like 'all flowers'."),
+mk("Reasoning","Statement & conclusion",`Statement: 'The shop opens at 9 am daily.' Which follow? (i) The shop exists. (ii) It opens at 9. (iii) It is profitable.`,[["A","(i) and (ii)"],["B","(ii) and (iii)"],["C","All"],["D","Only (iii)"]],"A","Existence and the 9 am opening follow; profit needs outside info.","Reject conclusions that require facts not in the statement."),
+mk("Reasoning","Statement & conclusion",`Statement: 'No cats are dogs.' Which conclusion follows? (i) No dogs are cats. (ii) Some cats are dogs.`,[["A","Only (i)"],["B","Only (ii)"],["C","Both"],["D","Neither"]],"A","'No cats are dogs' reverses to 'no dogs are cats'; (ii) contradicts it.","A 'no' statement reverses cleanly; a contradicting option can't follow."),
+
+mk("Reasoning","Data sufficiency",`Who is the tallest of A, B, C? <b>I:</b> A is taller than B. <b>II:</b> B is taller than C.`,[["A","I alone"],["B","II alone"],["C","Either"],["D","Both needed"]],"D","I → A>B; II → B>C. Only together: A>B>C → A tallest.","Chain comparisons usually need both links to crown a winner."),
+mk("Reasoning","Data sufficiency",`Is X sitting at an end of the row? <b>I:</b> X is first from the left. <b>II:</b> Two people sit to X's right.`,[["A","I alone"],["B","II alone"],["C","Either"],["D","Both"]],"A","I directly places X at the left end. II alone is not conclusive about an end.","If one statement directly answers the yes/no, it's sufficient alone."),
+mk("Reasoning","Data sufficiency",`On which day is the meeting? <b>I:</b> It is on a weekend. <b>II:</b> It is not on Sunday.`,[["A","I alone"],["B","II alone"],["C","Either"],["D","Both needed"]],"D","Weekend = Sat/Sun; 'not Sunday' → Saturday. Need both.","Combine a category clue with an exclusion to pin one answer."),
+];
+
+let mode='study', activeSec='All', queryText='';
+const reviewed=new Set();
+const listEl=document.getElementById('list'), countEl=document.getElementById('count'), chipsEl=document.getElementById('chips');
+const testbar=document.getElementById('testbar'), resultEl=document.getElementById('result');
+let timerInt=null, seconds=0;
+
+SECTIONS.forEach(s=>{const b=document.createElement('button');b.className='chip';b.textContent=s;b.setAttribute('aria-pressed',s==='All');
+  b.onclick=()=>{activeSec=s;[...chipsEl.children].forEach(c=>c.setAttribute('aria-pressed',c.textContent===s));render();};chipsEl.appendChild(b);});
+document.getElementById('search').addEventListener('input',e=>{queryText=e.target.value.toLowerCase().trim();render();});
+document.querySelectorAll('.mode').forEach(m=>m.onclick=()=>{mode=m.dataset.mode;
+  document.querySelectorAll('.mode').forEach(x=>x.setAttribute('aria-pressed',x===m));resultEl.classList.remove('show');render();});
+
+function markReviewed(id){if(reviewed.has(id))return;reviewed.add(id);
+  document.getElementById('progtext').textContent=reviewed.size+' reviewed';
+  document.getElementById('ringnum').textContent=reviewed.size;
+  document.getElementById('ring').style.setProperty('--p',Math.round(reviewed.size/Q.length*100));}
+
+function optionRow(o){const r=document.createElement('button');r.className='opt';r.type='button';
+  r.innerHTML=`<span class="bub">${o[0]}</span><span class="otext">${o[1]}</span>`;r.dataset.key=o[0];
+  r.onclick=()=>{const p=r.parentElement;if(p.dataset.locked)return;[...p.children].forEach(c=>c.classList.remove('sel'));
+    r.classList.add('sel');p.dataset.selected=o[0];if(mode==='test')updateAnswered();};return r;}
+
+function gradeWrap(wrap,ans){wrap.dataset.locked='1';const sel=wrap.dataset.selected;
+  [...wrap.children].forEach(c=>{const k=c.dataset.key;if(k===ans)c.classList.add('correct');else if(k===sel)c.classList.add('wrong');c.classList.remove('sel');});
+  return sel===ans;}
+
+function makeCard(item,idx){const card=document.createElement('article');card.className='q';const id='q'+idx;
+  card.innerHTML=`<div class="tags"><span class="tag sec">${item.sec}</span><span class="tag con">${item.con}</span></div><div class="stem">${item.stem}</div>`;
+  const opts=document.createElement('div');opts.className='opts';item.opts.forEach(o=>opts.appendChild(optionRow(o)));card.appendChild(opts);
+  card._opts=opts;card._ans=item.ans;card._item=item;
+  if(mode==='study'){
+    const btn=document.createElement('button');btn.className='reveal-btn';btn.textContent='Reveal solution';card.appendChild(btn);
+    const sol=document.createElement('div');sol.className='sol';
+    const ct=(item.opts.find(o=>o[0]===item.ans)||['',''])[1];
+    sol.innerHTML=`<div class="ans">✓ Correct answer: ${item.ans} — ${ct}</div><div class="lbl">Explanation</div><div class="exp">${item.exp}</div><div class="trick">💡 <b>Trick:</b> ${item.trick}</div>`;
+    card.appendChild(sol);
+    btn.onclick=()=>{gradeWrap(opts,item.ans);sol.classList.add('open');btn.style.display='none';markReviewed(id);};
+  }
+  return card;}
+
+function currentItems(){return Q.filter(it=>{const okSec=activeSec==='All'||it.sec===activeSec;
+  const hay=(it.sec+' '+it.con+' '+it.stem).toLowerCase();return okSec&&(!queryText||hay.includes(queryText));});}
+
+function updateAnswered(){const cards=[...listEl.children].filter(c=>c.classList.contains('q'));
+  const a=cards.filter(c=>c._opts.dataset.selected).length;document.getElementById('answered').textContent=a+' / '+cards.length+' answered';}
+
+function startTimer(){seconds=0;clearInterval(timerInt);timerInt=setInterval(()=>{seconds++;
+  const m=String(Math.floor(seconds/60)).padStart(2,'0'),s=String(seconds%60).padStart(2,'0');
+  document.getElementById('timer').textContent=m+':'+s;},1000);}
+
+function submitTest(){clearInterval(timerInt);const cards=[...listEl.children].filter(c=>c.classList.contains('q'));
+  let correct=0;const bySec={};
+  cards.forEach(c=>{const ok=gradeWrap(c._opts,c._ans);if(ok)correct++;
+    const sec=c._item.sec;bySec[sec]=bySec[sec]||[0,0];bySec[sec][1]++;if(ok)bySec[sec][0]++;
+    const it=c._item;const ct=(it.opts.find(o=>o[0]===it.ans)||['',''])[1];
+    const sol=document.createElement('div');sol.className='sol open';
+    sol.innerHTML=`<div class="ans${ok?'':' miss'}">${ok?'✓ Correct':'✗ Wrong'} — Answer ${it.ans}: ${ct}</div><div class="exp">${it.exp}</div><div class="trick">💡 <b>Trick:</b> ${it.trick}</div>`;
+    c.appendChild(sol);});
+  const total=cards.length,pct=total?Math.round(correct/total*100):0;
+  let pills='';for(const k in bySec)pills+=`<span class="pill">${k}: ${bySec[k][0]}/${bySec[k][1]}</span>`;
+  const m=String(Math.floor(seconds/60)).padStart(2,'0'),s=String(seconds%60).padStart(2,'0');
+  resultEl.innerHTML=`<div class="sub">Your score</div><div class="big">${correct} / ${total} &nbsp;<span style="font-size:22px;color:var(--gold)">${pct}%</span></div>
+    <div class="sub">Time: ${m}:${s}</div><div class="pills">${pills}</div><button class="retake" id="retake">Retake test</button>`;
+  resultEl.classList.add('show');testbar.classList.remove('show');resultEl.scrollIntoView({behavior:'smooth'});
+  document.getElementById('retake').onclick=()=>{resultEl.classList.remove('show');render();};}
+
+document.getElementById('submitBtn').onclick=submitTest;
+
+function render(){listEl.innerHTML='';const items=currentItems();
+  countEl.textContent=items.length+(items.length===1?' question':' questions')+(activeSec==='All'?'':' in '+activeSec)+(mode==='test'?' · test mode':'');
+  if(!items.length){listEl.innerHTML='<div class="empty">No questions match. Clear the search or pick another section.</div>';testbar.classList.remove('show');return;}
+  items.forEach((it)=>listEl.appendChild(makeCard(it,Q.indexOf(it))));
+  if(mode==='test'){testbar.classList.add('show');updateAnswered();startTimer();}
+  else{testbar.classList.remove('show');clearInterval(timerInt);}}
+render();
+</script>
+</body>
+</html>
